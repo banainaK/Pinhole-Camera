@@ -59,3 +59,7 @@ $$H = \begin{bmatrix}
 0 & 1 & 0 & -C_z \\
 0 & 0 & 0 & 1 \\
 \end{bmatrix}$$
+
+## Section 2: Camera Space to Pixel Space
+
+

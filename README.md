@@ -1,1 +1,61 @@
 # Pinhole-Camera
+
+In this notebook, I will go over how to transform a point in world space to camera space to pixel space. 
+
+## Section 1: World space to Camera Space
+So let's say our **camera coordinate system** is defined to be: Y = up, Z = forward, X = right, and our **world coordinate system** is Z = up, Y = forward, X = right
+
+We have $P_c$ and $P_w$, which are the same point but represented in two different coordinate systems. 
+
+<img width="2151" height="1000" alt="IMG_ECABAD017C9F-1" src="https://github.com/user-attachments/assets/3d1c70a4-9360-4517-9346-b513a08d38cc" />
+
+
+
+We want a 4x4 matrix that takes our point in our world space ($P_w$) and transforms it to our camera space. 
+
+
+This matrix is called a **homogeneous matrix(H)**: 
+
+$$H = \begin{bmatrix} 
+R & d \\ 
+0 & 1  \\ 
+\end{bmatrix}$$
+
+Where R is a **rotation matrix** that represents the rotation of our world frame with respect to our camera frame, and d is the **displacement** of $P_w$ from the camera frame center. 
+
+<img width="2204" height="1000" alt="IMG_721F7EDCFE95-1" src="https://github.com/user-attachments/assets/fa7022ab-44cf-4d43-99b3-fde129c92381" />
+
+Let's first construct our rotation matrix. 
+
+We see that in our world coordinate system: 
+
+$X_w$ points in the same direction as $X_c$ in our camera space
+
+$$X_w = \begin{bmatrix} 1 & 0 & 0 \\ \end{bmatrix}$$
+
+$Y_w$ points in the same direction as $Z_c$ since they are both in the forward direction
+
+$$Y_w = \begin{bmatrix} 0 & 0 & 1 \\ \end{bmatrix}$$
+
+$Z_w$ points in the same direction as $Y_w$
+
+$$Z_w = \begin{bmatrix} 0 & 1 & 0 \\ \end{bmatrix}$$
+
+So our rotation matrix is: 
+
+$$R = \begin{bmatrix} X_w & Y_w & Z_w \\ \end{bmatrix}$$ 
+
+$$R = \begin{bmatrix} 
+1 & 0 & 0 \\ 
+0 & 0 & 1 \\ 
+0 & 1 & 0  \\
+\end{bmatrix}$$
+
+Now, combining this rotation matrix with the displacement of $P_w$ from the camera frame center: 
+
+$$H = \begin{bmatrix} 
+1 & 0 & 0 & -C_x \\ 
+0 & 0 & 1 & -C_y \\ 
+0 & 1 & 0 & -C_z \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}$$

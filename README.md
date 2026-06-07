@@ -1,6 +1,6 @@
 # Perspective-Projection Matrices
 
-In this notebook, I will go over how to transform a point in world space to camera space to pixel space. 
+In this notebook, I will go over how to transform a point in world space to camera space to screen space. 
 I will apply these concepts to 3D rasterization, the process by which 3D objects are displayed on a 2D screen rather than via the traditional pinhole camera model. 
 
 
@@ -86,14 +86,14 @@ And our equation would be:
 $$\frac{x_p}{n} = \frac{x_c}{z_c}$$
 
 Rearranging the equations, we get: 
-$$y_p = n * \frac{y_c}{z_c}$$
-$$x_p = n * \frac{x_c}{z_c}$$
+$$y_p = n \cdot \frac{y_c}{z_c}$$
+$$x_p = n \cdot \frac{x_c}{z_c}$$
 
 ### explain principal point ### 
 
 <img width="1237" height="1000" alt="IMG_6D61007EC339-1" src="https://github.com/user-attachments/assets/adcc5888-0ecb-468d-b979-c2fa4ccf45fd" />
 
-
+## Section 3: NDC Space to Screen Space
 
 
 

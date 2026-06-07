@@ -1,6 +1,8 @@
-# Pinhole-Camera
+# Perspective-Projection Matrices
 
 In this notebook, I will go over how to transform a point in world space to camera space to pixel space. 
+I will apply these concepts to 3D rasterization, which is the process by which 3D objects are displayed on a 2D screen instead of the traditional pinhole camera model. 
+
 
 ## Section 1: World space to Camera Space
 So let's say our **camera coordinate system** is defined to be: Y = up, Z = forward, X = right, and our **world coordinate system** is Z = up, Y = forward, X = right
@@ -60,6 +62,17 @@ $$H = \begin{bmatrix}
 0 & 0 & 0 & 1 \\
 \end{bmatrix}$$
 
-## Section 2: Camera Space to Pixel Space
+## Section 2: Camera Space to NDC Space
+The camera coordinate system we defined above (X: right, Y: up, Z: forward) is actually used by OpenGL. It also happens to be right-handed. 
+
+So, how do we construct a geometry within this space that allows objects close to the camera to appear larger and objects farther to appear smaller? 
+
+This is called our **view frustrum**. Our person can only be "seen" by the camera if it is within the bounds of this view frustrum. These bounds are highlighted in the image: where the **green plane** is called the far plane and the **yellow plane** is called the near plane. 
+
+<img width="1791" height="1000" alt="IMG_8A8C8928E971-1" src="https://github.com/user-attachments/assets/6dedb96a-7398-4540-b629-0980c986ce7b" />
+
+Now, for simplicity's sake, let's assume the person is a point mass and their coordinates in our camera space are $$(X_c, Y_c, Z_c, 1)$$
+
+
 
 

@@ -1,7 +1,7 @@
 # Perspective-Projection Matrices
 
 In this notebook, I will go over how to transform a point in world space to camera space to pixel space. 
-I will apply these concepts to 3D rasterization, which is the process by which 3D objects are displayed on a 2D screen instead of the traditional pinhole camera model. 
+I will apply these concepts to 3D rasterization, the process by which 3D objects are displayed on a 2D screen rather than via the traditional pinhole camera model. 
 
 
 ## Section 1: World space to Camera Space
@@ -10,7 +10,6 @@ So let's say our **camera coordinate system** is defined to be: Y = up, Z = forw
 We have $P_c$ and $P_w$, which are the same point but represented in two different coordinate systems. 
 
 <img width="2151" height="1000" alt="IMG_ECABAD017C9F-1" src="https://github.com/user-attachments/assets/3d1c70a4-9360-4517-9346-b513a08d38cc" />
-
 
 
 We want a 4x4 matrix that takes our point in our world space ($P_w$) and transforms it to our camera space. 
@@ -65,13 +64,35 @@ $$H = \begin{bmatrix}
 ## Section 2: Camera Space to NDC Space
 The camera coordinate system we defined above (X: right, Y: up, Z: forward) is actually used by OpenGL. It also happens to be right-handed. 
 
-So, how do we construct a geometry within this space that allows objects close to the camera to appear larger and objects farther to appear smaller? 
+So, how do we construct a geometry in this space that makes objects closer to the camera appear larger and objects farther away appear smaller? 
 
 This is called our **view frustrum**. Our person can only be "seen" by the camera if it is within the bounds of this view frustrum. These bounds are highlighted in the image: where the **green plane** is called the far plane and the **yellow plane** is called the near plane. 
 
 <img width="1791" height="1000" alt="IMG_8A8C8928E971-1" src="https://github.com/user-attachments/assets/6dedb96a-7398-4540-b629-0980c986ce7b" />
 
-Now, for simplicity's sake, let's assume the person is a point mass and their coordinates in our camera space are $$(X_c, Y_c, Z_c, 1)$$
+Now, for simplicity's sake, let's assume the person is a point mass and their coordinates in our camera space are **$$(X_c, Y_c, Z_c, 1)$$**
+
+We want to project this person's coordinates onto some 2D space. This 2D space will be our near plane. So, how do we go about doing this? 
+
+Let's consider a side view. $$n$$ is the distance to our near plane and $$f$$ is the distance to our far plane. $\theta$ is our **vertical Field of View (FOV)**, you can think of this as looking up and down from the camera's perspective. 
+
+Using the property of similar triangles, we can see that: 
+
+$$\frac{y_p}{n} = \frac{y_c}{z_c}$$
+
+If we instead considered the X-Z plane, then $$\theta$$ would be our **horizontal Field of View (FOV)**, which you can think of as looking left to right from the camera's perspective. 
+And our equation would be: 
+
+$$\frac{x_p}{n} = \frac{x_c}{z_c}$$
+
+Rearranging the equations, we get: 
+$$y_p = n * \frac{y_c}{z_c}$$
+$$x_p = n * \frac{x_c}{z_c}$$
+
+### explain principal point ### 
+
+<img width="1237" height="1000" alt="IMG_6D61007EC339-1" src="https://github.com/user-attachments/assets/adcc5888-0ecb-468d-b979-c2fa4ccf45fd" />
+
 
 
 

@@ -256,10 +256,12 @@ $$y_s = 0.5 \cdot (y_c + 1) \cdot H$$
 For $z_c$ it is important to understand the concept of a **depth buffer**. The screen space depth buffer assigns each pixel a value between 0 and 1, where 0 is closest to the camera and 1 is farthest from the camera. This depth buffer ensures that objects are accurately drawn in front of one another and that precision is concentrated near the camera. 
 
 So in screen space, the range for z is [0, 1], so: 
-$$z_s = 0.5 \cdot (z_c + 1)
+$$z_s = 0.5 \cdot (z_c + 1)$$
+
+
+
 
 And that's it! Thanks for reading! If you enjoyed this article, please give it a ⭐️
-
 
 ### References
 - https://www.songho.ca/opengl/gl_projectionmatrix.html

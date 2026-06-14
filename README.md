@@ -101,7 +101,7 @@ Here, $x_p$ is our projected x coordinate on the near plane. $r$ and $l$ are the
 
 To get the normalized x coordinate ($x_n$), let's first notice the linear relationship between $x_n$ and $x_p$.
 
-<img width="1311" height="1000" alt="IMG_FD1E6B0741EC-1" src="https://github.com/user-attachments/assets/cd454fb8-4613-478f-9161-3a77efaa2ede" />
+<img width="600" height="500" alt="IMG_FD1E6B0741EC-1" src="https://github.com/user-attachments/assets/cd454fb8-4613-478f-9161-3a77efaa2ede" />
 
 With a little bit of algebra, we see that: 
 

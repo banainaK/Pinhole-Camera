@@ -1,7 +1,7 @@
 # Perspective-Projection Matrices
 
 In this notebook, I will go over how to transform a point in world space to camera space to screen space. 
-I will apply these concepts to 3D rasterization, the process by which 3D objects are displayed on a 2D screen rather than the traditional pinhole camera model. 
+I will apply these concepts to 3D rasterization, the process by which 3D objects are displayed on a 2D screen.
 
 
 ## Section 1: World space to Camera Space

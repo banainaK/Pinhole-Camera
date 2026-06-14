@@ -178,7 +178,7 @@ What we know is that
 <mark> when $z_c$ is at the near plane, we want **$$z_n = -1$$** </mark>
 <mark> and when $z_c$ is at the far plane, we want **$$z_n = 1$$** </mark>
 
-NOTE: Unreal Engine uses a special kind of perspective divide called **reversed z perspective divide** where when $z_c$ is at the near plane: $$z_n = 1$$ and when $z_c$ is at the far plane: $$z_n = 0$$ 
+**NOTE**: Unreal Engine uses a special kind of perspective divide called **reversed z perspective divide** where when $z_c$ is at the near plane: $$z_n = 1$$ and when $z_c$ is at the far plane: $$z_n = 0$$ 
 
 So we get the equations: 
 

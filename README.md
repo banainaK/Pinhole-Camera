@@ -244,6 +244,8 @@ $$
 ## Section 3: NDC Space to Screen Space
 Going to screen space is now pretty simple. 
 
+<img width="2087" height="1000" alt="IMG_95AD7B7B8E0B-1" src="https://github.com/user-attachments/assets/4300cc05-87ce-4577-b3f2-9e75d458c5fa" />
+
 Currently, $x_c$ ranges from -1 to 1. In screen space, the x coordinate ranges from 0 to the Width (W). 
 
 So all we need to do is add 1 to get the range from 0 to 2, multiply by 0.5, and then multiply by W. 
@@ -251,9 +253,12 @@ So all we need to do is add 1 to get the range from 0 to 2, multiply by 0.5, and
 $$x_s =  0.5 \cdot (x_c + 1) \cdot W$$ 
 $$y_s = 0.5 \cdot (y_c + 1) \cdot H$$ 
 
-$z_c$ is where it gets a bit tricky, but: 
+For $z_c$ it is important to understand the concept of a **depth buffer**. The screen space depth buffer assigns each pixel a value between 0 and 1, where 0 is closest to the camera and 1 is farthest from the camera. This depth buffer ensures that objects are accurately drawn in front of one another and that precision is concentrated near the camera. 
 
-<img width="2087" height="1000" alt="IMG_95AD7B7B8E0B-1" src="https://github.com/user-attachments/assets/4300cc05-87ce-4577-b3f2-9e75d458c5fa" />
+So in screen space, the range for z is [0, 1], so: 
+$$z_s = 0.5 \cdot (z_c + 1)
+
+And that's it! Thanks for reading! If you enjoyed this article, please give it a ⭐️
 
 
 ### References

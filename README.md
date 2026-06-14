@@ -176,7 +176,7 @@ $$z_n = A + \frac{B}{z_c}$$
 
 What we know is that 
 <mark> when $z_c$ is at the near plane, we want **$$z_n = -1$$** </mark>
-<mark> when $z_c$ is at the far plane, we want **$$z_n = 1$$** </mark>
+<mark> and when $z_c$ is at the far plane, we want **$$z_n = 1$$** </mark>
 
 NOTE: Unreal Engine uses a special kind of perspective divide called **reversed z perspective divide** where when $z_c$ is at the near plane: $$z_n = 1$$ and when $z_c$ is at the far plane: $$z_n = 0$$ 
 
@@ -242,6 +242,9 @@ $$
 
 
 ## Section 3: NDC Space to Screen Space
+Going to screen space is now pretty simple. 
+
+<img width="2087" height="1000" alt="IMG_95AD7B7B8E0B-1" src="https://github.com/user-attachments/assets/4300cc05-87ce-4577-b3f2-9e75d458c5fa" />
 
 
 

@@ -105,7 +105,7 @@ To get the normalized x coordinate ($x_n$), let's first notice the linear relati
 
 With a little bit of algebra, we see that: 
 
-$$x_n = m * x_p + b$$
+$$x_n = m \cdot x_p + b$$
 
 We have two points (r, 1) and (l, -1). So, $$m = \frac{1 - (-1)}{r - l} = \frac{2}{r - l}$$
 
@@ -121,20 +121,63 @@ We do the same thing to get $y_n$ where $t$ and $b$ are the top and bottom bound
 
 $$y_n = \frac{2}{t - b} \cdot y_p - \frac{t + b}{t - b}$$ 
 
-Let's construct our matrix with the information we have so far:
+Now lets substitute in $x_p$ and $y_p$ to get: 
+
+$$x_n = \frac{2n \cdot x_c}{(r - l)(z_c)} - \frac{r + l}{r - l}$$
+
+Now, let's multiply $$\frac{r + l}{r - l}$$ by $$\frac{z_c}{z_c}$$. We will see why this becomes necessary. 
+
+So we get: 
+
+$$x_n = (\frac{2n \cdot x_c}{r - l} - \frac{r + l}{r - l} \cdot z_c) \cdot \frac{1}{z_c}$$
+
+Similarly for $y_n$ we get: 
+
+$$y_n = (\frac{2n \cdot y_c}{t - b} - \frac{t + b}{t - b} \cdot z_c) \cdot \frac{1}{z_c}$$
+
+Now let's construct a matrix with the information we have so far: 
 
 $$\begin{bmatrix} 
 \frac{2n}{r-l} & 0 & -\frac{r + l}{r - l} & 0 \\ 
 0 & \frac{2n}{t-b} & -\frac{t + b}{t - b} & 0 \\ 
 0 & 0 & A & B \\
 0 & 0 & 0 & 1 \\
-\end{bmatrix}$$ 
-$$\begin{bmatrix} 
+\end{bmatrix} \times \begin{bmatrix} 
 x_c \\ 
 y_c \\ 
 z_c \\
 1 \\
-\end{bmatrix}$$ 
+\end{bmatrix} = 
+\begin{bmatrix} 
+z_c \cdot x_n \\ 
+z_c \cdot y_n \\ 
+z_c \cdot z_n \\
+1 \\
+\end{bmatrix}
+$$
+
+The reason why it was necessary to multiply by $z_c$ is above. At this point, the GPU will automatically perform what is called the **perspective divide**, which just means it divides by $z_c$ to get 
+
+$$\begin{bmatrix} 
+x_n \\ 
+y_n \\ 
+z_n \\
+1 \\
+\end{bmatrix}$$
+
+And these are now our normalized coordinates in NDC space. 
+
+But wait, we didn't address what A and B are. We still need to normalize $z_c$ to get it in a range of -1 to 1. 
+
+We see from doing matrix multiplication above that $$A \cdot z_c + B = z_c + z_n$$ 
+
+$$z_n = A + \frac{B}{z_c}$$ 
+
+[!NOTE]
+
+What we know is that when $z_c$ is 
+
+
 
 
 

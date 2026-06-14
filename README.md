@@ -244,7 +244,20 @@ $$
 ## Section 3: NDC Space to Screen Space
 Going to screen space is now pretty simple. 
 
+Currently, $x_c$ ranges from -1 to 1. In screen space, the x coordinate ranges from 0 to the Width (W). 
+
+So all we need to do is add 1 to get the range from 0 to 2, multiply by 0.5, and then multiply by W. 
+
+$$x_s =  0.5 * (x_c + 1) * W$$ 
+$$y_s = 0.5 * (y_c + 1) * H$$ 
+
+$z_c$ is where it gets a bit tricky, but: 
+
 <img width="2087" height="1000" alt="IMG_95AD7B7B8E0B-1" src="https://github.com/user-attachments/assets/4300cc05-87ce-4577-b3f2-9e75d458c5fa" />
 
 
+### References
+- https://www.songho.ca/opengl/gl_projectionmatrix.html
+- https://www.youtube.com/watch?v=k_L6edKHKfA
+  
 

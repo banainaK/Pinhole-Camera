@@ -248,8 +248,8 @@ Currently, $x_c$ ranges from -1 to 1. In screen space, the x coordinate ranges f
 
 So all we need to do is add 1 to get the range from 0 to 2, multiply by 0.5, and then multiply by W. 
 
-$$x_s =  0.5 * (x_c + 1) * W$$ 
-$$y_s = 0.5 * (y_c + 1) * H$$ 
+$$x_s =  0.5 \cdot (x_c + 1) \cdot W$$ 
+$$y_s = 0.5 \cdot (y_c + 1) \cdot H$$ 
 
 $z_c$ is where it gets a bit tricky, but: 
 

@@ -1,7 +1,7 @@
 # Perspective-Projection Matrices
 
 In this notebook, I will go over how to transform a point in world space to camera space to screen space. 
-I will apply these concepts to 3D rasterization, the process by which 3D objects are displayed on a 2D screen rather than via the traditional pinhole camera model. 
+I will apply these concepts to 3D rasterization, the process by which 3D objects are displayed on a 2D screen rather than the traditional pinhole camera model. 
 
 
 ## Section 1: World space to Camera Space
@@ -94,7 +94,7 @@ $$y_p = n \cdot \frac{y_c}{z_c}$$
 $$x_p = n \cdot \frac{x_c}{z_c}$$
 
 
-### Normalize $x_p$ and $y_p$ 
+### Normalize $x_c$ and $y_c$ 
 Now, to normalize our x and y coordinates to a range of -1 to 1, getting them in NDC space, let's consider another view. 
 
 Here, $x_p$ is our projected x coordinate on the near plane. $r$ and $l$ are the left and right bounds of the view frustrum.
@@ -169,21 +169,76 @@ And these are now our normalized coordinates in NDC space.
 
 But wait, we didn't address what A and B are. We still need to normalize $z_c$ to get it in a range of -1 to 1. 
 
+### Normalize $z_c$
 We see from doing matrix multiplication above that $$A \cdot z_c + B = z_c + z_n$$ 
 
 $$z_n = A + \frac{B}{z_c}$$ 
 
-[!NOTE]
+What we know is that 
+<mark> when $z_c$ is at the near plane, we want **$$z_n = -1$$** </mark>
+<mark> when $z_c$ is at the far plane, we want **$$z_n = 1$$** </mark>
 
-What we know is that when $z_c$ is 
+NOTE: Unreal Engine uses a special kind of perspective divide called **reversed z perspective divide** where when $z_c$ is at the near plane: $$z_n = 1$$ and when $z_c$ is at the far plane: $$z_n = 0$$ 
 
+So we get the equations: 
 
+$$-1 = A + \frac{B}{n}$$
+$$1 = A + \frac{B}{f}$$
 
+Solving the system of equations, we get: 
 
+$$B = -n(1 + A)$$ 
+$$1 = A + \frac{(-n)(1 + A)}{f}$$
 
+Simplifying, we get: 
 
+$$A = \frac{f + n}{f - n}$$
 
+If we plug this into B, we eventually get: 
 
+$$B = \frac{-2fn}{f - n}$$
+
+So our final matrix is: 
+
+$$\begin{bmatrix} 
+\frac{2n}{r-l} & 0 & -\frac{r + l}{r - l} & 0 \\ 
+0 & \frac{2n}{t-b} & -\frac{t + b}{t - b} & 0 \\ 
+0 & 0 & \frac{f + n}{f-n} & \frac{-2fn}{f-n} \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix} \times \begin{bmatrix} 
+x_c \\ 
+y_c \\ 
+z_c \\
+1 \\
+\end{bmatrix} = 
+\begin{bmatrix} 
+z_c \cdot x_n \\ 
+z_c \cdot y_n \\ 
+z_c \cdot z_n \\
+1 \\
+\end{bmatrix}
+$$
+
+It's also important to see that if our view frustrum is symmetric, then $$l = -r$$ and $$b = -t$$, so our final matrix would be: 
+
+$$\begin{bmatrix} 
+\frac{n}{r} & 0 & 0 & 0 \\ 
+0 & \frac{n}{t} & 0 & 0 \\ 
+0 & 0 & \frac{f + n}{f-n} & \frac{-2fn}{f-n} \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix} \times \begin{bmatrix} 
+x_c \\ 
+y_c \\ 
+z_c \\
+1 \\
+\end{bmatrix} = 
+\begin{bmatrix} 
+z_c \cdot x_n \\ 
+z_c \cdot y_n \\ 
+z_c \cdot z_n \\
+1 \\
+\end{bmatrix}
+$$
 
 
 ## Section 3: NDC Space to Screen Space

@@ -250,22 +250,19 @@ Currently, $x_c$ ranges from -1 to 1. In screen space, the x coordinate ranges f
 
 So all we need to do is add 1 to get the range from 0 to 2, multiply by 0.5, and then multiply by W. 
 
-$$x_s =  0.5 \cdot (x_c + 1) \cdot W$$ 
-$$y_s = 0.5 \cdot (y_c + 1) \cdot H$$ 
+$$x_s =  0.5 \cdot (x_n + 1) \cdot W$$ 
+$$y_s = 0.5 \cdot (y_n + 1) \cdot H$$ 
 
 For $z_c$ it is important to understand the concept of a **depth buffer**. The screen space depth buffer assigns each pixel a value between 0 and 1, where 0 is closest to the camera and 1 is farthest from the camera. This depth buffer ensures that objects are accurately drawn in front of one another and that precision is concentrated near the camera. 
 
 So in screen space, the range for z is [0, 1], so: 
 
-$$z_s = 0.5 \cdot (z_c + 1)$$
-
-
-
-
-And that's it! Thanks for reading! If you enjoyed this article, please give it a ⭐️
+$$z_s = 0.5 \cdot (z_n + 1)$$
 
 ### References
 - https://www.songho.ca/opengl/gl_projectionmatrix.html
 - https://www.youtube.com/watch?v=k_L6edKHKfA
-  
+
+
+And that's it! Thanks for reading! If you enjoyed this article, please give it a ⭐️
 

@@ -262,6 +262,7 @@ $$z_s = 0.5 \cdot (z_n + 1)$$
 ### References
 - https://www.songho.ca/opengl/gl_projectionmatrix.html
 - https://www.youtube.com/watch?v=k_L6edKHKfA
+- https://carmencincotti.com/2022-05-09/coordinates-from-3d-to-2d/
 
 
 And that's it! Thanks for reading! If you enjoyed this article, please give it a ⭐️

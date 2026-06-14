@@ -170,7 +170,7 @@ And these are now our normalized coordinates in NDC space.
 But wait, we didn't address what A and B are. We still need to normalize $z_c$ to get it in a range of -1 to 1. 
 
 ### Normalize $z_c$
-We see from doing matrix multiplication above that $$A \cdot z_c + B = z_c + z_n$$ 
+We see from doing matrix multiplication above that $$A \cdot z_c + B = z_c \cdot z_n$$ 
 
 $$z_n = A + \frac{B}{z_c}$$ 
 

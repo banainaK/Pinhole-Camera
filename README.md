@@ -88,7 +88,9 @@ And our equation would be:
 $$\frac{x_p}{n} = \frac{x_c}{z_c}$$
 
 Rearranging the equations, we get: 
+
 $$y_p = n \cdot \frac{y_c}{z_c}$$
+
 $$x_p = n \cdot \frac{x_c}{z_c}$$
 
 
@@ -97,7 +99,9 @@ Now, to normalize our x and y coordinates to a range of -1 to 1, getting them in
 
 Here, $x_p$ is our projected x coordinate on the near plane. $r$ and $l$ are the left and right bounds of the view frustrum.
 
-To get the normalized x coordinate ($X_n$), let's first notice the linear relationship between $x_n$ and $x_p$.
+To get the normalized x coordinate ($x_n$), let's first notice the linear relationship between $x_n$ and $x_p$.
+
+<img width="1311" height="1000" alt="IMG_FD1E6B0741EC-1" src="https://github.com/user-attachments/assets/cd454fb8-4613-478f-9161-3a77efaa2ede" />
 
 With a little bit of algebra, we see that: 
 
@@ -105,37 +109,36 @@ $$x_n = m * x_p + b$$
 
 We have two points (r, 1) and (l, -1). So, $$m = \frac{1 - (-1)}{r - l} = \frac{2}{r - l}$$
 
-Therefore, $$x_n = \frac{2}{r-l} * x_p + b$$
+Therefore, $$x_n = \frac{2}{r-l} \cdot x_p + b$$
 
 Solving for $b$, let's substitute (r, 1)
 
 $$b = 1 - \frac{2r}{r-l} = \frac{r-l}{r-l} - \frac{2r}{r-l} = \frac{-r - l}{r-l} = -\frac{r + l}{r - l}$$ 
 
-So, $$x_n = \frac{2}{r-l} * x_p - \frac{r + l}{r - l}$$ 
+So, $$x_n = \frac{2}{r-l} \cdot x_p - \frac{r + l}{r - l}$$ 
 
 We do the same thing to get $y_n$ where $t$ and $b$ are the top and bottom bounds of the view frustrum. 
 
-$$y_n = \frac{2}{t - b} * y_p - \frac{t + b}{t - b}$$ 
+$$y_n = \frac{2}{t - b} \cdot y_p - \frac{t + b}{t - b}$$ 
 
-Let's construct our matrix with the information we have so far: 
+Let's construct our matrix with the information we have so far:
 
 $$\begin{bmatrix} 
 \frac{2n}{r-l} & 0 & -\frac{r + l}{r - l} & 0 \\ 
 0 & \frac{2n}{t-b} & -\frac{t + b}{t - b} & 0 \\ 
 0 & 0 & A & B \\
 0 & 0 & 0 & 1 \\
-\end{bmatrix}$$
-
-Notice here if we do some matrix multiplication, we get: 
-$$\frac{2n}{r - l} * x_c - \frac{r + l}{r - l} * z_c$$ = x_n * z_c$$ 
-
-
-
-
-
+\end{bmatrix}$$ 
+$$\begin{bmatrix} 
+x_c \\ 
+y_c \\ 
+z_c \\
+1 \\
+\end{bmatrix}$$ 
 
 
-<img width="1311" height="1000" alt="IMG_FD1E6B0741EC-1" src="https://github.com/user-attachments/assets/cd454fb8-4613-478f-9161-3a77efaa2ede" />
+
+
 
 
 
